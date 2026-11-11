@@ -105,7 +105,7 @@ permalink: /research/
   <summary>The King's French: The Political Economy of Language and National Identity</summary>
   <p>(with <a href="https://alexntaylor.github.io">Alexander Taylor</a>)</p>
   <p> <strong>Abstract:</strong> We investigate the impact of language policy on language choice, linguistic standardization, and national identity. In 1539, the <em>Ordinance of Villers-Cotterêts</em> made French the official administrative language of France. Using a geographic difference-in-discontinuities design exploiting the French border, we show that <em>Villers-Cotterêts</em> caused a dramatic shift away from Latin toward French in the larger print market and homogenized printed French. We then show that the ordinance fostered French national identity, as reflected in book titles, and that towns with larger ordinance-induced shifts toward vernacular printing expressed stronger national identity on the eve of the French Revolution.</p>
-    <p> Read the latest draft <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6740518"> here</a>.</p>
+    <p> Read the latest draft <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6740518"> here</a>. New draft coming soon!</p>
 </details>
 
 <details class="accordion">
