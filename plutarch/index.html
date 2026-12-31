@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plutarch · Parallel Lives</title>
+<meta name="description" content="Plutarch’s Lives of Lycurgus, Solon, Sulla and Caesar in Bernadotte Perrin’s Loeb translation, with acts, a running chronology, maps and the Loeb notes in the margin.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Sans:wght@400;500&family=IM+Fell+English+SC&display=swap">
+<style>
+:root{
+  --bg:#f4efe6; --bg-center:#f8f4ec; --bg-edge:#eae1d2;
+  --ink:#26201a; --ink-soft:#41372e; --ink-muted:#564a3e; --ink-faint:#6c5f51;
+  --rule:rgba(74,58,42,.2); --rule-strong:rgba(74,58,42,.38);
+  --rubric:#b4462e;
+  --font-text:"EB Garamond",Garamond,"Times New Roman",Georgia,serif;
+  --font-display:"IM Fell English SC","EB Garamond",Georgia,serif;
+  --font-ui:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --pad:2.5rem; --w:46rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font-family:var(--font-text);font-size:1rem;line-height:1.6;
+  background:var(--bg) radial-gradient(ellipse at 50% 20%,var(--bg-center) 0%,var(--bg) 55%,var(--bg-edge) 100%) fixed;
+  font-variant-numeric:oldstyle-nums proportional-nums;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--rubric);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{color:color-mix(in srgb,var(--rubric) 80%,#1a120c)}
+:focus-visible{outline:2px solid var(--rubric);outline-offset:2px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+.site-header{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--rule);
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 96%,transparent),color-mix(in srgb,var(--bg) 86%,transparent));
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.site-header-inner{max-width:calc(var(--w) + var(--pad)*2);margin:0 auto;padding:.8rem var(--pad);
+  display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;align-items:center;justify-content:space-between}
+.site-title{font-family:var(--font-display);font-size:1.12rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.site-title:hover{color:var(--rubric)}
+.lives-nav{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0}
+.lives-nav a{font-family:var(--font-ui);font-size:.68rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-muted);text-decoration:none;
+  padding:.15rem 0;border-bottom:1px solid transparent}
+.lives-nav a:hover{color:var(--ink);border-bottom-color:var(--rule-strong)}
+
+main{max-width:calc(var(--w) + var(--pad)*2);margin:0 auto;padding:0 var(--pad) 4rem}
+.frontispiece{padding-top:3.6rem}
+.author{display:flex;align-items:center;gap:1.1rem;font-family:var(--font-ui);font-size:.78rem;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--rubric)}
+.author .rule{width:2.6rem;height:1px;background:var(--rule-strong)}
+.author .series{color:var(--ink-muted)}
+h1{font-weight:500;font-size:clamp(2.7rem,6.2vw,4.3rem);letter-spacing:-.025em;line-height:1.04;margin:.32em 0 .28em}
+.imprint{margin:0;font-style:italic;color:var(--ink-muted);font-size:1.12rem}
+
+.lives{list-style:none;margin:3rem 0 0;padding:0;border-top:1px solid var(--rule-strong)}
+.life{display:grid;grid-template-columns:5.8rem 1fr;gap:0 1.6rem;padding:1.7rem 0 1.8rem;border-bottom:1px solid var(--rule)}
+.wreath{position:relative;width:5.8rem;height:5.8rem;margin-top:-.2rem;color:var(--ink-muted)}
+.wreath svg{width:100%;height:100%;display:block}
+.wreath span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:.35rem;
+  font-family:var(--font-text);font-size:1.6rem;color:var(--rubric);font-variant-numeric:lining-nums}
+.caps{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;font-family:var(--font-ui);font-size:.68rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-faint)}
+.life h2{font-weight:500;font-size:clamp(1.75rem,3.4vw,2.15rem);line-height:1.1;letter-spacing:-.01em;margin:.3rem 0 .15rem}
+.life h2 a{color:var(--ink);text-decoration:none}
+.life h2 a:hover{color:var(--rubric)}
+.life h2 a::after{content:" →";color:var(--rubric);font-size:.7em;opacity:0;transition:opacity .15s}
+.life h2 a:hover::after,.life h2 a:focus-visible::after{opacity:1}
+.tagline{margin:0;font-style:italic;color:var(--ink-muted);font-size:1.12rem}
+.blurb{margin:.55rem 0 0;font-size:1.18rem;line-height:1.5;color:var(--ink-soft)}
+.pair{margin:.45rem 0 0;color:var(--ink-muted)}
+
+.guide{margin-top:3.2rem}
+.guide h2{font-family:var(--font-ui);font-weight:500;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rubric);margin:0 0 .9rem}
+.guide ul{margin:0;padding:0 0 0 1.1rem;font-size:1.12rem;line-height:1.5;color:var(--ink-soft)}
+.guide li{margin:0 0 .6rem}
+.guide li::marker{color:var(--ink-faint)}
+kbd{font-family:var(--font-ui);font-size:.78em;border:1px solid var(--rule-strong);border-radius:3px;padding:0 .3em;background:rgba(255,255,255,.35)}
+footer{margin-top:3rem;border-top:1px solid var(--rule-strong);padding-top:1.4rem;color:var(--ink-muted);font-size:1.02rem;line-height:1.55}
+footer p{margin:0 0 .8rem}
+footer .end{font-family:var(--font-display);letter-spacing:.2em;color:var(--rubric);text-align:center;margin:0 0 1.3rem;font-size:1.05rem}
+
+@media (max-width:680px){
+  :root{--pad:1.15rem}
+  .lives-nav{flex-basis:100%;gap:.9rem}
+  .frontispiece{padding-top:2.2rem}
+  .author{font-size:.7rem;letter-spacing:.2em;gap:.8rem}
+  .life{grid-template-columns:3.6rem 1fr;gap:0 1rem;padding:1.4rem 0}
+  .wreath{width:3.6rem;height:3.6rem;margin-top:.1rem}
+  .wreath span{font-size:1.1rem}
+  .blurb{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><symbol id="wreath" viewBox="0 0 100 100"><g fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M40.35,83.64 L38.37,83.01 L36.44,82.27 L34.55,81.40 L32.71,80.43 L30.94,79.35 L29.23,78.17 L27.60,76.89 L26.04,75.51 L24.57,74.05 L23.19,72.50 L21.90,70.87 L20.71,69.16 L19.63,67.39 L18.65,65.56 L17.78,63.68 L17.03,61.74 L16.39,59.76 L15.87,57.75 L15.47,55.72 L15.19,53.66 L15.04,51.59 L15.00,49.51 L15.09,47.44 L15.31,45.37 L15.64,43.32 L16.10,41.30 L16.68,39.30 L17.37,37.34 L18.18,35.43 L19.10,33.57 L20.13,31.76 L21.26,30.03 L22.50,28.36 L23.83,26.76 L25.25,25.25 L26.76,23.83 L28.36,22.50 L30.03,21.26 L31.76,20.13 L33.57,19.10"/><path d="M35.76,81.97 Q28.32,78.70 23.75,85.42 Q31.19,88.70 35.76,81.97Z"/><path d="M35.76,81.97 Q36.86,73.92 29.14,71.37 Q28.04,79.43 35.76,81.97Z"/><path d="M28.69,77.77 Q22.45,72.96 16.65,78.29 Q22.90,83.11 28.69,77.77Z"/><path d="M28.69,77.77 Q31.60,70.44 24.87,66.34 Q21.96,73.67 28.69,77.77Z"/><path d="M22.80,72.03 Q18.05,66.05 11.41,69.81 Q16.16,75.79 22.80,72.03Z"/><path d="M22.80,72.03 Q27.24,65.82 21.79,60.47 Q17.35,66.68 22.80,72.03Z"/><path d="M18.41,65.07 Q15.34,58.35 8.26,60.44 Q11.33,67.16 18.41,65.07Z"/><path d="M18.41,65.07 Q24.02,60.27 20.06,54.04 Q14.45,58.84 18.41,65.07Z"/><path d="M15.76,57.28 Q14.45,50.26 7.33,50.69 Q8.64,57.70 15.76,57.28Z"/><path d="M15.76,57.28 Q22.15,54.08 19.77,47.36 Q13.39,50.55 15.76,57.28Z"/><path d="M15.01,49.08 Q15.42,42.21 8.63,41.06 Q8.22,47.94 15.01,49.08Z"/><path d="M15.01,49.08 Q21.73,47.58 20.96,40.74 Q14.24,42.24 15.01,49.08Z"/><path d="M16.19,40.94 Q18.18,34.61 12.05,32.06 Q10.06,38.39 16.19,40.94Z"/><path d="M16.19,40.94 Q22.83,41.11 23.59,34.51 Q16.95,34.35 16.19,40.94Z"/><path d="M19.24,33.30 Q22.58,27.85 17.38,24.14 Q14.04,29.59 19.24,33.30Z"/><path d="M19.24,33.30 Q25.40,35.01 27.53,28.98 Q21.37,27.27 19.24,33.30Z"/><path d="M23.99,26.58 Q28.38,22.28 24.30,17.69 Q19.91,21.99 23.99,26.58Z"/><path d="M23.99,26.58 Q29.33,29.62 32.63,24.43 Q27.28,21.39 23.99,26.58Z"/><path d="M30.18,21.16 Q35.28,18.19 32.43,13.01 Q27.33,15.98 30.18,21.16Z"/><path d="M30.18,21.16 Q34.44,25.24 38.63,21.08 Q34.36,17.00 30.18,21.16Z"/><path d="M33.57,19.10 Q39.86,20.28 42.40,14.40 Q36.11,13.22 33.57,19.10Z"/><path fill="none" stroke="currentColor" stroke-width="1.3" d="M59.65,83.64 L61.63,83.01 L63.56,82.27 L65.45,81.40 L67.29,80.43 L69.06,79.35 L70.77,78.17 L72.40,76.89 L73.96,75.51 L75.43,74.05 L76.81,72.50 L78.10,70.87 L79.29,69.16 L80.37,67.39 L81.35,65.56 L82.22,63.68 L82.97,61.74 L83.61,59.76 L84.13,57.75 L84.53,55.72 L84.81,53.66 L84.96,51.59 L85.00,49.51 L84.91,47.44 L84.69,45.37 L84.36,43.32 L83.90,41.30 L83.32,39.30 L82.63,37.34 L81.82,35.43 L80.90,33.57 L79.87,31.76 L78.74,30.03 L77.50,28.36 L76.17,26.76 L74.75,25.25 L73.24,23.83 L71.64,22.50 L69.97,21.26 L68.24,20.13 L66.43,19.10"/><path d="M64.24,81.97 Q68.81,88.70 76.25,85.42 Q71.68,78.70 64.24,81.97Z"/><path d="M64.24,81.97 Q71.96,79.43 70.86,71.37 Q63.14,73.92 64.24,81.97Z"/><path d="M71.31,77.77 Q77.10,83.11 83.35,78.29 Q77.55,72.96 71.31,77.77Z"/><path d="M71.31,77.77 Q78.04,73.67 75.13,66.34 Q68.40,70.44 71.31,77.77Z"/><path d="M77.20,72.03 Q83.84,75.79 88.59,69.81 Q81.95,66.05 77.20,72.03Z"/><path d="M77.20,72.03 Q82.65,66.68 78.21,60.47 Q72.76,65.82 77.20,72.03Z"/><path d="M81.59,65.07 Q88.67,67.16 91.74,60.44 Q84.66,58.35 81.59,65.07Z"/><path d="M81.59,65.07 Q85.55,58.84 79.94,54.04 Q75.98,60.27 81.59,65.07Z"/><path d="M84.24,57.28 Q91.36,57.70 92.67,50.69 Q85.55,50.26 84.24,57.28Z"/><path d="M84.24,57.28 Q86.61,50.55 80.23,47.36 Q77.85,54.08 84.24,57.28Z"/><path d="M84.99,49.08 Q91.78,47.94 91.37,41.06 Q84.58,42.21 84.99,49.08Z"/><path d="M84.99,49.08 Q85.76,42.24 79.04,40.74 Q78.27,47.58 84.99,49.08Z"/><path d="M83.81,40.94 Q89.94,38.39 87.95,32.06 Q81.82,34.61 83.81,40.94Z"/><path d="M83.81,40.94 Q83.05,34.35 76.41,34.51 Q77.17,41.11 83.81,40.94Z"/><path d="M80.76,33.30 Q85.96,29.59 82.62,24.14 Q77.42,27.85 80.76,33.30Z"/><path d="M80.76,33.30 Q78.63,27.27 72.47,28.98 Q74.60,35.01 80.76,33.30Z"/><path d="M76.01,26.58 Q80.09,21.99 75.70,17.69 Q71.62,22.28 76.01,26.58Z"/><path d="M76.01,26.58 Q72.72,21.39 67.37,24.43 Q70.67,29.62 76.01,26.58Z"/><path d="M69.82,21.16 Q72.67,15.98 67.57,13.01 Q64.72,18.19 69.82,21.16Z"/><path d="M69.82,21.16 Q65.64,17.00 61.37,21.08 Q65.56,25.24 69.82,21.16Z"/><path d="M66.43,19.10 Q63.89,13.22 57.60,14.40 Q60.14,20.28 66.43,19.10Z"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M41,90 Q50,82 59,90 M44,84 L50,89 L56,84 M50,89 L45,97 M50,89 L55,97"/></g></symbol></defs></svg>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-title" href="index.html">Parallel Lives</a>
+    <ul class="lives-nav" aria-label="Lives in this collection"><li><a href="Plutarch_Lycurgus.html">Lycurgus</a></li><li><a href="Plutarch_Solon.html">Solon</a></li><li><a href="Plutarch_Sulla.html">Sulla</a></li><li><a href="Plutarch_Caesar.html">Caesar</a></li></ul>
+  </div>
+</header>
+
+<main id="top">
+  <header class="frontispiece">
+    <div class="author">Plutarch <span class="rule" aria-hidden="true"></span> <span class="series">Loeb Classical Library</span></div>
+    <h1>Parallel Lives</h1>
+    <p class="imprint">Translated by Bernadotte Perrin, 1914–1919</p>
+  </header>
+
+  <ol class="lives">
+    <li class="life"><div class="wreath" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#wreath"/></svg><span>I</span></div><div><div class="caps"><span>Loeb vol. I · 1914</span><span>31 chapters</span><span>34 notes</span><span>1 hr 10 min read</span></div><h2><a href="Plutarch_Lycurgus.html">Life of Lycurgus</a></h2><p class="tagline">The legendary lawgiver of Sparta</p><p class="blurb">The founder of the Spartan way of life: the Rhetra, the redistribution of land, the common messes and the upbringing of the young.</p><p class="pair">Paired with <i>Life of Numa</i></p></div></li>
+    <li class="life"><div class="wreath" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#wreath"/></svg><span>II</span></div><div><div class="caps"><span>Loeb vol. I · 1914</span><span>32 chapters</span><span>63 notes</span><span>1 hr 5 min read</span></div><h2><a href="Plutarch_Solon.html">Life of Solon</a></h2><p class="tagline">Athenian lawgiver and poet, c. 640–c. 560 BCE</p><p class="blurb">The archon who cancelled debts and rewrote the laws of Athens, told largely through his own poems, down to his meeting with Croesus and the rise of Peisistratus.</p><p class="pair">Paired with <i>Life of Publicola</i></p></div></li>
+    <li class="life"><div class="wreath" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#wreath"/></svg><span>III</span></div><div><div class="caps"><span>Loeb vol. IV · 1916</span><span>38 chapters</span><span>70 notes</span><span>1 hr 25 min read</span></div><h2><a href="Plutarch_Sulla.html">Life of Sulla</a></h2><p class="tagline">Roman general and dictator, 138–78 BCE</p><p class="blurb">From the capture of Jugurtha to the first march on Rome, the war with Mithridates, the proscriptions and the dictatorship.</p><p class="pair">Paired with <i>Life of Lysander</i></p></div></li>
+    <li class="life"><div class="wreath" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#wreath"/></svg><span>IV</span></div><div><div class="caps"><span>Loeb vol. VII · 1919</span><span>69 chapters</span><span>112 notes</span><span>2 hr read</span></div><h2><a href="Plutarch_Caesar.html">Life of Caesar</a></h2><p class="tagline">Roman general and dictator, 100–44 BCE</p><p class="blurb">From the young man who defied Sulla to the conquest of Gaul, the Rubicon, the civil war and the Ides of March.</p><p class="pair">Paired with <i>Life of Alexander</i></p></div></li>
+  </ol>
+
+  <section class="guide" aria-labelledby="guide-h">
+    <h2 id="guide-h">Reading these pages</h2>
+    <ul>
+      <li>The numbers in the margin are Plutarch’s chapters and sections. Cite by both, e.g. <i>Caesar</i> 32.8.</li>
+      <li>Every section number is a link. Click one and copy the address to send someone straight to that passage, as with <a href="Plutarch_Caesar.html#32.8">Caesar 32.8</a>, the crossing of the Rubicon.</li>
+      <li><b>Commentary</b> shows the Loeb notes beside the text; <b>Clean Text</b> hides them. The choice is remembered.</li>
+      <li>The panel on the left follows the year, the subject’s age and the place as you read. Open the map from the header, or press <kbd>m</kbd>. <kbd>j</kbd> and <kbd>k</kbd> step through the sections.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p class="end">Finis</p>
+    <p>Text and notes: Plutarch, <i>Lives</i>, translated by Bernadotte Perrin, Loeb Classical Library (1914–1919), in the public domain, as transcribed at <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/home.html">LacusCurtius</a> (Bill Thayer, University of Chicago).</p>
+    <p>Act divisions and summaries, dates, places and maps are editorial additions; dates and locations are approximate.</p>
+  </footer>
+</main>
+</body>
+</html>
