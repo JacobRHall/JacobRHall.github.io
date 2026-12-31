@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Tab icon: "JRH" in the site's comic lettering style, black on yellow.
+       The letters are drawn as rounded strokes, so no font is needed. -->
+  <rect width="64" height="64" rx="12" fill="#f8e60a"/>
+  <g transform="translate(32 32) skewX(-9) translate(-32 -32)"
+     fill="none" stroke="#1b1716" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 17V39.5C17 44.5 15.5 47 12.5 47C10 47 8.7 45.5 8.5 43"/>
+    <path d="M25 47V17H30.5C35 17 36.5 20 36.5 24.5C36.5 29 35 32 30.5 32H25M30.5 32L37 47"/>
+    <path d="M45 17V47M55.5 17V47M45 32H55.5"/>
+  </g>
+</svg>

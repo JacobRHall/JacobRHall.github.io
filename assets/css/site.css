@@ -1,0 +1,326 @@
+/* jacobrhall.github.io
+ *
+ * One narrow column on a gallery-wall white, under Roy Lichtenstein's
+ * "Whaam!". Accent colours: red for emphasis, green for anything you can click
+ * to act on (both sampled from a Lichtenstein brushstroke image used earlier),
+ * and yellow for the name and for selected text.
+ */
+
+:root {
+  --paper: #f7f6f2;
+  --ink: #1b1716;
+  --red: #d2020e;
+  --green: #026a3e;
+  --blue: #0a4a9c;
+  --yellow: #f8e60a;
+
+  --column: 40.5rem;
+  --gutter: clamp(1.125rem, 5.6vw, 1.75rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: calc(var(--column) + 2 * var(--gutter));
+  padding: 3.5rem var(--gutter) 5rem;
+  font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 300;
+  font-stretch: 118%;
+  line-height: 1.68;
+  letter-spacing: 0.055em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* ---------- Headings ---------- */
+
+/* Comic-book lettering in the manner of Lichtenstein's speech balloons: slanted
+   capitals, thick for the name and thin for the section titles. To show
+   headings in ordinary upper and lower case instead, delete the
+   text-transform line. */
+h1,
+h2 {
+  margin: 0 0 1.1rem;
+  font-family: "Balsamiq Sans", "Comic Neue", "Comic Sans MS", "Archivo", sans-serif;
+  font-size: 1.45rem;
+  font-style: italic;
+  font-stretch: normal;
+  line-height: 1.15;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+/* Section titles: the thin weight. */
+h2 {
+  font-weight: 400;
+}
+
+/* The name: thick and yellow. Yellow alone is almost invisible on a white
+   page, so the letters carry a black comic-book outline. The outline is drawn
+   behind the yellow (paint-order), so it adds to the letters' thickness
+   instead of eating into them. To change the outline's thickness, edit the
+   first value of -webkit-text-stroke; half of it shows outside the letter. */
+h1 {
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  color: var(--yellow);
+  -webkit-text-stroke: 0.13em var(--ink);
+  paint-order: stroke fill;
+}
+
+/* ---------- Text ---------- */
+
+p {
+  margin: 0;
+}
+
+.bio,
+.entry-line,
+.abstract p {
+  text-align: justify;
+  text-align-last: start;
+  hyphens: auto;
+}
+
+.entry-line {
+  hyphens: manual;
+}
+
+.bio + .bio {
+  margin-top: 1em;
+}
+
+strong {
+  font-weight: 700;
+}
+
+a,
+strong {
+  hyphens: manual;
+}
+
+.accent {
+  color: var(--red);
+  font-weight: 500;
+}
+
+/* Used for the universities named in the bio. */
+.accent-blue {
+  color: var(--blue);
+}
+
+.accent-green {
+  color: var(--green);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ---------- Links and buttons ---------- */
+
+/* Links look like the text around them until hovered or focused. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.toggle {
+  color: var(--green);
+  font-weight: 500;
+}
+
+.toggle[aria-expanded="true"] {
+  font-weight: 700;
+}
+
+a:hover,
+a:focus-visible,
+button:hover,
+button:focus-visible {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* ---------- Top of the page ---------- */
+
+/* The painting at the top of the page. */
+.hero {
+  /* How wide the painting is, as a share of the text column. It stays
+     centred; the height follows automatically. */
+  width: 100%;
+  margin: 0 auto 2.25rem;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.65em;
+  margin-top: 1em;
+}
+
+/* The X logo in the link row, sized to match the capital letters beside it. */
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.icon-link svg {
+  display: block;
+  width: 0.82em;
+  height: 0.82em;
+  fill: currentColor;
+}
+
+/* ---------- Sections and entries ---------- */
+
+.block {
+  margin-top: 3.25rem;
+}
+
+.entry + .entry {
+  margin-top: 1.5em;
+}
+
+/* Second line of an entry: journal, links and the Abstract button. */
+.meta {
+  display: block;
+}
+
+.meta .item + .item::before {
+  content: "· ";
+}
+
+.abstract {
+  position: relative;
+  margin-top: 0.8em;
+  padding-left: 1.5em;
+}
+
+/* A strip of Ben-Day dots marks an open abstract. */
+.abstract::before {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  bottom: 0.3em;
+  left: 0;
+  width: 8px;
+  background-image:
+    radial-gradient(circle, var(--green) 1.1px, transparent 1.5px),
+    radial-gradient(circle, var(--green) 1.1px, transparent 1.5px);
+  background-size: 8px 8px;
+  background-position: -2px 0, 2px 4px;
+}
+
+/* ---------- Entrance ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+.reveal {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.block.reveal:nth-of-type(1) { animation-delay: 0.08s; }
+.block.reveal:nth-of-type(2) { animation-delay: 0.16s; }
+.block.reveal:nth-of-type(3) { animation-delay: 0.24s; }
+.block.reveal:nth-of-type(n + 4) { animation-delay: 0.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 40rem) {
+  body {
+    padding-top: 1.75rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .hero {
+    margin-bottom: 1.75rem;
+  }
+
+  .block {
+    margin-top: 2.5rem;
+  }
+}
+
+/* On phones the column is too narrow to justify without big gaps. */
+@media (max-width: 30rem) {
+  .bio,
+  .entry-line,
+  .abstract p {
+    text-align: start;
+  }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  html {
+    background: #fff;
+  }
+
+  .abstract[hidden] {
+    display: block !important;
+  }
+
+  .disclosure {
+    display: none;
+  }
+}
