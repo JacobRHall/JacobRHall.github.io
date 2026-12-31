@@ -1,0 +1,22 @@
+# The row of links under the bio, shown in this order.
+#
+# Each link has a label (the text shown) and a url (where it goes). To add a
+# link, copy two lines and change them; to remove one, delete its lines.
+#
+# A url that starts with "/" points at a file in this folder, so the CV link
+# below opens assets/documents/Hall_CV.pdf. To update the CV, replace that file
+# with a new one of the same name and nothing here needs to change.
+
+- label: "CV"
+  url: "/assets/documents/Hall_CV.pdf"
+
+- label: "Email"
+  url: "mailto:hall.2743@osu.edu"
+
+# icon: "x" shows the X logo in place of the label text.
+- label: "X"
+  url: "https://x.com/jrhall97"
+  icon: "x"
+
+- label: "GitHub"
+  url: "https://github.com/JacobRHall"

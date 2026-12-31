@@ -93,7 +93,7 @@ p {
   margin: 0;
 }
 
-.bio,
+.bio p,
 .entry-line,
 .abstract p {
   text-align: justify;
@@ -105,7 +105,7 @@ p {
   hyphens: manual;
 }
 
-.bio + .bio {
+.bio p + p {
   margin-top: 1em;
 }
 
@@ -302,7 +302,7 @@ button:focus-visible {
 
 /* On phones the column is too narrow to justify without big gaps. */
 @media (max-width: 30rem) {
-  .bio,
+  .bio p,
   .entry-line,
   .abstract p {
     text-align: start;

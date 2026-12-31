@@ -1,4 +1,5 @@
-# Site settings for jacobrhall.github.io
+# Site-wide settings for jacobrhall.github.io. You rarely need to touch this:
+# the bio is in index.md and the links, papers and painting are in _data/.
 #
 # This file is only read when Jekyll starts. After editing it, stop the local
 # preview and start it again.
@@ -10,19 +11,6 @@ lang: "en-US"
 
 url: "https://jacobrhall.github.io"
 baseurl: ""
-
-# The row of links under the bio, in order.
-links:
-  - label: "CV"
-    url: "/assets/documents/Hall_CV.pdf"
-  - label: "Email"
-    url: "mailto:hall.2743@osu.edu"
-  # icon: "x" shows the X logo in place of the label text.
-  - label: "X"
-    url: "https://x.com/jrhall97"
-    icon: "x"
-  - label: "GitHub"
-    url: "https://github.com/JacobRHall"
 
 # Google Analytics (only loaded on the published site, never in local preview)
 # and Search Console verification.

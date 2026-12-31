@@ -1,0 +1,20 @@
+# The painting at the top of the home page. It is also the picture shown when
+# the site is shared on social media or in a message.
+#
+# To swap it: put the new picture in assets/images/, then change the four
+# lines below to match it.
+
+image: "/assets/images/RL_Whaam.jpg"
+
+# Describes the picture for screen readers and search engines.
+alt: "Whaam!, Roy Lichtenstein, 1963"
+
+# The picture's size in pixels (in Finder: select the file, then File > Get
+# Info > More Info > Dimensions). The page uses it to reserve the right amount
+# of space before the picture loads.
+width: 800
+height: 346
+
+# Hidden link: clicking the painting opens this address in a new tab, with
+# nothing on the page hinting at it. Delete this line to turn that off.
+link: "https://www.lichtensteincatalogue.org/catalogue/entry.php?id=472"

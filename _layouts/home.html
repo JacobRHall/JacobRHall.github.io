@@ -1,22 +1,30 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  The home page. Nothing here needs editing for everyday changes:
+    bio text            index.md
+    links under the bio _data/links.yml
+    papers              _data/research.yml
+    top painting        _data/painting.yml
+{%- endcomment -%}
+{%- assign painting = site.data.painting -%}
 <header class="intro reveal">
   <div class="hero">
-    <img src="{{ '/assets/images/RL_Whaam.jpg' | relative_url }}"
-         width="800" height="346"
-         alt="Whaam!, Roy Lichtenstein, 1963"
-         data-source="https://www.lichtensteincatalogue.org/catalogue/entry.php?id=472">
+    <img src="{{ painting.image | relative_url }}"
+         width="{{ painting.width }}" height="{{ painting.height }}"
+         alt="{{ painting.alt | escape }}"
+         {%- if painting.link %} data-source="{{ painting.link }}"{% endif %}>
   </div>
 
   <h1>{{ site.title }}</h1>
 
-  <p class="bio">I am an Assistant Professor in the <a href="https://chasecenter.osu.edu">Salmon P. Chase Center for Civics, Culture, and Society</a> at <span class="accent">The Ohio State University</span>. My research touches on questions in Political Economy, Law &amp; Economics, and Economic Growth by drawing on European and American history. I also make abundant use of spatial and network data.</p>
-
-  <p class="bio">Before joining the faculty at Ohio State, I was a postdoctoral fellow in the economics department at the <span class="accent accent-blue">University of Pennsylvania</span> and the Penn Initiative for the Study of Markets. I received my PhD in Economics from <span class="accent accent-green">George Mason University</span> in 2023.</p>
+  <div class="bio">
+    {{ content }}
+  </div>
 
   <p class="links">
-    {%- for link in site.links -%}
+    {%- for link in site.data.links -%}
       {%- unless forloop.first %}<span aria-hidden="true">·</span>{% endunless -%}
       {%- if link.icon == "x" -%}
         <a class="icon-link" href="{{ link.url }}" aria-label="{{ link.label }}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
@@ -117,7 +125,7 @@ layout: default
   // Easter egg: clicking the painting opens its catalogue entry in a new tab.
   // It is wired up here, not as a normal link, so that nothing gives it away:
   // no pointer cursor, no address in the browser's status bar, no keyboard
-  // stop. To change where it goes, edit data-source on the image above.
+  // stop. The address comes from "link" in _data/painting.yml.
   var painting = document.querySelector('.hero img[data-source]');
   if (painting) {
     painting.addEventListener('click', function () {

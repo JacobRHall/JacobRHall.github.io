@@ -17,7 +17,7 @@
   <meta property="og:title" content="{{ page_title | escape }}">
   <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
   <meta property="og:url" content="{{ page_url }}">
-  <meta property="og:image" content="{{ '/assets/images/RL_Whaam.jpg' | absolute_url }}">
+  <meta property="og:image" content="{{ site.data.painting.image | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
 
   {%- if site.google_site_verification %}
