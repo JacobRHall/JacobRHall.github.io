@@ -1,10 +1,54 @@
 ---
+# The "Page not found" page, shown for any address that does not exist.
+# The picture is the back of a canvas, so the joke is that the visitor has
+# ended up behind the painting; "turning it over" leads to the home page.
 layout: default
 title: "Page not found"
 permalink: /404.html
 sitemap: false
 ---
-<main class="reveal">
+<main class="lost reveal">
+  <div class="hero canvas-back">
+    <img src="{{ '/assets/images/RL_Stretcher_Frame.jpg' | relative_url }}"
+         width="800" height="636"
+         alt="Stretcher Frame with Cross Bars I, Roy Lichtenstein, 1967: the back of a canvas">
+    <p class="caption">I followed the link… and ahead of me… nothing but the back of a canvas</p>
+  </div>
+
   <h1>Page not found</h1>
-  <p class="bio">There is nothing at this address. Everything now lives on the <a href="{{ '/' | relative_url }}">home page</a>.</p>
+
+  <div class="bio">
+    <p>There is nothing at this address. <a class="turn-over" href="{{ '/' | relative_url }}">Turn the canvas over</a> to get back to the home page.</p>
+  </div>
 </main>
+
+<script>
+  // "Turn the canvas over" (or a click on the painting) swings the canvas
+  // round on its edge, then opens the home page. Without JavaScript, or for
+  // visitors who have asked their device for less motion, the link simply
+  // goes straight to the home page.
+  (function () {
+    var canvas = document.querySelector('.canvas-back');
+    var link = document.querySelector('.turn-over');
+    if (!canvas || !link) return;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function turnOver(event) {
+      // Leave "open in a new tab" clicks alone.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (calm) { window.location.href = link.href; return; }
+      canvas.classList.add('is-turning');
+      window.setTimeout(function () { window.location.href = link.href; }, 420);
+    }
+
+    link.addEventListener('click', turnOver);
+    canvas.addEventListener('click', turnOver);
+
+    // If the visitor comes back with the browser's Back button, show the
+    // canvas again.
+    window.addEventListener('pageshow', function () {
+      canvas.classList.remove('is-turning');
+    });
+  })();
+</script>
