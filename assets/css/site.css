@@ -96,12 +96,8 @@ p {
 .bio p,
 .entry-line,
 .abstract p {
-  text-align: start;
-  hyphens: auto;
-}
-
-.entry-line {
-  hyphens: manual;
+  text-align: justify;
+  text-align-last: start;
 }
 
 .bio p + p {
@@ -110,11 +106,6 @@ p {
 
 strong {
   font-weight: 700;
-}
-
-a,
-strong {
-  hyphens: manual;
 }
 
 .accent {
@@ -353,6 +344,15 @@ button:focus-visible {
 
   .block {
     margin-top: 2.5rem;
+  }
+}
+
+/* On phones the column is too narrow to justify without big gaps. */
+@media (max-width: 30rem) {
+  .bio p,
+  .entry-line,
+  .abstract p {
+    text-align: start;
   }
 }
 
