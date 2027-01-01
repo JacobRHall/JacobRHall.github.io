@@ -13,6 +13,9 @@
 - label: "Email"
   url: "mailto:hall.2743@osu.edu"
 
+- label: "Google Scholar"
+  url: "https://scholar.google.com/citations?user=UVcqTaQAAAAJ&hl=en"
+
 # icon: "x" shows the X logo in place of the label text.
 - label: "X"
   url: "https://x.com/jrhall97"
